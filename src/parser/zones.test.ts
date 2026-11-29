@@ -56,6 +56,18 @@ describe('zones', () => {
     expect(outside?.nearest).toBeTruthy();
   });
 
+  it('recognizes faction bases from 27.11', () => {
+    const names = ['Деребас', 'Нейтралы', 'Вороны', 'Долг', 'НИГ БЛИК', 'Сотники', 'Свобода', 'Бандиты'];
+    for (const name of names) {
+      const zone = [...MAP_ZONES].reverse().find((z) => z.name === name)!;
+      const cx = zone.corners.reduce((s, c) => s + c.x, 0) / zone.corners.length;
+      const cz = zone.corners.reduce((s, c) => s + c.z, 0) / zone.corners.length;
+      const hit = resolveZone(cx, cz);
+      expect(hit.inside, name).toBe(true);
+      if (hit.inside) expect(hit.name).toBe(name);
+    }
+  });
+
   it('resolves space-separated player coords to a named place', () => {
     const freedom = describeTeleportPos('7713 117 4943');
     expect(freedom?.zoneName).toBe('База свободы');
